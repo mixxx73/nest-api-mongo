@@ -1,0 +1,7 @@
+export enum AssetCategory {
+  EQUITY = 'EQUITY',
+  FIXED_INCOME = 'FIXED_INCOME',
+  REAL_ESTATE = 'REAL_ESTATE',
+  COMMODITY = 'COMMODITY',
+  CRYPTO = 'CRYPTO',
+}
