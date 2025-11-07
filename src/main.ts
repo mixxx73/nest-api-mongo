@@ -15,7 +15,10 @@ async function bootstrap() {
     }),
   );
 
-  const port = Number(process.env.PORT) || 3000;
+  const port = parseInt(process.env.PORT || '3000', 10);
+  if (isNaN(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid PORT value: ${process.env.PORT}`);
+  }
   await app.listen(port);
   const logger = new Logger('Bootstrap');
   logger.log(`Application is running on: ${await app.getUrl()}`);
