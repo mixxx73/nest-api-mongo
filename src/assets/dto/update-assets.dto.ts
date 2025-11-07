@@ -1,19 +1,19 @@
 import { IsString, IsNotEmpty, IsNumber, IsBoolean, IsEnum, IsOptional } from 'class-validator';
+import { Type } from 'class-transformer';
 import { AssetCategory } from '../enums/asset-category.enum';
 
 export class UpdateAssetDto {
   @IsString()
-  @IsNotEmpty()
+  @IsOptional()
   readonly name?: string;
   @IsNumber()
-  @IsNotEmpty()
+  @IsOptional()
+  @Type(() => Number)
   readonly value?: number;
   @IsBoolean()
-  @IsNotEmpty()
+  @IsOptional()
   readonly active?: boolean;
   @IsEnum(AssetCategory)
-  @IsNotEmpty()
-  readonly category?: string;
-  readonly createdAt?: Date;
-  updatedAt?: Date;
+  @IsOptional()
+  readonly category?: AssetCategory;
 }

@@ -4,7 +4,7 @@ import { AssetCategory } from '../enums/asset-category.enum';
 
 export type AssetDocument = HydratedDocument<Asset>;
 
-@Schema()
+@Schema({ timestamps: true, versionKey: false })
 export class Asset {
   @Prop({ required: true })
   name: string;
@@ -21,15 +21,9 @@ export class Asset {
     },
   })
   category: AssetCategory;
-  
+
   @Prop({ default: true })
   active?: boolean;
-
-  @Prop()
-  createdAt?: Date;
-
-  @Prop()
-  updatedAt?: Date;
 }
 
 export const AssetSchema = SchemaFactory.createForClass(Asset);

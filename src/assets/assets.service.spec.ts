@@ -73,7 +73,9 @@ describe('AssetsService', () => {
           },
       ];
       model.find.mockReturnValueOnce({
-        exec: jest.fn().mockResolvedValueOnce(mockedAssets),
+        lean: jest.fn().mockReturnValue({
+          exec: jest.fn().mockResolvedValueOnce(mockedAssets),
+        }),
       } as any);
 
       const result = await service.findAll();
@@ -90,15 +92,17 @@ describe('AssetsService', () => {
         category: AssetCategory.CRYPTO,
         value: 1000,
       };
-      model.findOne.mockReturnValueOnce({
-        exec: jest.fn().mockResolvedValueOnce(mockedAsset),
+      model.findById = jest.fn().mockReturnValueOnce({
+        lean: jest.fn().mockReturnValue({
+          exec: jest.fn().mockResolvedValueOnce(mockedAsset),
+        }),
       } as any);
 
       const id = new Types.ObjectId().toString();
       const result = await service.findOne(id);
 
       expect(result).toEqual(mockedAsset);
-      expect(model.findOne).toHaveBeenCalledWith({ _id: id });
+      expect(model.findById).toHaveBeenCalledWith(id);
     });
   });
 
@@ -110,7 +114,9 @@ describe('AssetsService', () => {
         value: 1000,
       };
       model.findByIdAndUpdate.mockReturnValueOnce({
-        exec: jest.fn().mockResolvedValueOnce(mockedAsset),
+        lean: jest.fn().mockReturnValue({
+          exec: jest.fn().mockResolvedValueOnce(mockedAsset),
+        }),
       } as any);
 
       const id = new Types.ObjectId().toString();
@@ -123,9 +129,9 @@ describe('AssetsService', () => {
 
       expect(result).toEqual(mockedAsset);
       expect(model.findByIdAndUpdate).toHaveBeenCalledWith(
-        { _id: id },
+        id,
         updateAssetDto,
-        { new: true },
+        { new: true, runValidators: true },
       );
     });
   });
@@ -145,7 +151,7 @@ describe('AssetsService', () => {
       const result = await service.delete(id);
 
       expect(result).toEqual(mockedAsset);
-      expect(model.findByIdAndDelete).toHaveBeenCalledWith({ _id: id });
+      expect(model.findByIdAndDelete).toHaveBeenCalledWith(id);
     });
   });
 });

@@ -3,9 +3,10 @@ import { Types } from 'mongoose';
 import { AssetsController } from './assets.controller';
 import { AssetsService } from './assets.service';
 import { CreateAssetDto } from './dto/create-assets.dto';
+import { UpdateAssetDto } from './dto/update-assets.dto';
 import { AssetCategory } from './enums/asset-category.enum';
 
-const catsServiceMock = {
+const assetsServiceMock = {
   create: jest.fn(),
   findAll: jest.fn(),
   findOne: jest.fn(),
@@ -23,7 +24,7 @@ describe('AssetsController', () => {
       providers: [
         {
           provide: AssetsService,
-          useValue: catsServiceMock,
+          useValue: assetsServiceMock,
         },
       ],
     }).compile();
@@ -57,7 +58,7 @@ describe('AssetsController', () => {
   });
 
   describe('findAll', () => {
-    it('should return an array of cats', async () => {
+    it('should return an array of assets', async () => {
       const mockedAssets = [
         {
           _id: new Types.ObjectId(),
@@ -116,7 +117,7 @@ describe('AssetsController', () => {
       service.update.mockResolvedValueOnce(mockedAssets);
 
       const id = new Types.ObjectId().toString();
-      const updateAssetDto: CreateAssetDto = {
+      const updateAssetDto: UpdateAssetDto = {
         name: 'Asset #1',
         category: AssetCategory.CRYPTO,
         value: 4,
@@ -141,7 +142,7 @@ describe('AssetsController', () => {
       const id = new Types.ObjectId().toString();
       const result = await controller.delete(id);
 
-      expect(result).toEqual(mockedAssets);
+      expect(result).toBeUndefined();
       expect(service.delete).toHaveBeenCalledWith(id);
     });
   });
